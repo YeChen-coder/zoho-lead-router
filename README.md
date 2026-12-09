@@ -7,7 +7,9 @@ and a note that says where each fact came from.
 If the company might already be in the CRM under a slightly different name,
 nothing is merged. A person gets a task to check it.
 
-**[Watch the 75-second demo](docs/demo.mp4)**
+Demo, 75 seconds (sound on):
+
+https://github.com/user-attachments/assets/1dd12c85-68f8-4f14-b2ca-88813f7815fe
 
 ## The problem
 
