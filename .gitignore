@@ -1,0 +1,22 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# local run data
+runs/
+*.log
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# catalyst cli
+.catalystrc
+node_modules/
+
+# catalyst build output (contains env vars)
+deploy/catalyst/build/

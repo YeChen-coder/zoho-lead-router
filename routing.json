@@ -1,0 +1,8 @@
+{
+  "_comment": "First matching rule wins. 'owner' is a CRM user's full name or email. Unknown owners fall back to the person who connected the app.",
+  "rules": [
+    {"name": "Ontario", "countries": ["Canada"], "regions": ["ON"], "owner": "Ontario Rep"},
+    {"name": "Rest of Canada", "countries": ["Canada"], "owner": "Canada Rep"}
+  ],
+  "default_owner": ""
+}

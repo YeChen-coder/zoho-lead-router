@@ -1,0 +1,35 @@
+// Zoho Cliq bot "Lead Router" - Message Handler (Deluge)
+// A salesperson sends a company name or website; the bot calls the Catalyst
+// function and replies with what happened in Zoho CRM.
+//
+// Fill in the two values below when you paste this into the bot.
+routerUrl = "https://YOUR-PROJECT.catalystserverless.ca/server/lead_router/run";
+routerKey = "PASTE_ROUTER_SHARED_SECRET";
+
+text = message.trim();
+if(text == "" || text.equalsIgnoreCase("help") || text.equalsIgnoreCase("hi") || text.equalsIgnoreCase("hello"))
+{
+	return {"text":"Send me a company name or website, for example *Tim Hortons Inc.* or *conestogac.on.ca*.\nI research it on the web, check Zoho CRM for duplicates, then create it, update empty fields, or flag it for a person to review."};
+}
+payload = Map();
+payload.put("query",text);
+payload.put("requested_by",user.get("email"));
+resp = invokeurl
+[
+	url :routerUrl
+	type :POST
+	body:payload.toString()
+	headers:{"Content-Type":"application/json","X-Router-Key":routerKey}
+	detailed:true
+];
+code = resp.get("responseCode");
+info "router HTTP " + code;
+raw = resp.get("responseText");
+if(code == 200)
+{
+	// Deluge may hand back the JSON body already parsed, so go through text first
+	body = raw.toString().toMap();
+	return {"text":body.get("text")};
+}
+info raw;
+return {"text":"Sorry, the lead router could not finish this time (HTTP " + code + "). Nothing was written twice - you can send the same company again."};
